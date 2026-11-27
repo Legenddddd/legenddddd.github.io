@@ -107,10 +107,16 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <div class="columns is-centered">
-        <div class="column is-6">
-          <img src="./static/images/motivation.png" class="figure-img"
-               alt="The conditional preservation dilemma in continual VLA learning."/>
+      <div class="figure-wide">
+        <div class="columns is-vcentered is-variable is-4">
+          <div class="column">
+            <img src="./static/images/motivation_a.png" class="figure-img"
+                 alt="(a) Where to preserve? Experience replay restricts policy preservation to task-aligned observation-instruction conditions, leaving cross-conditions unexploited."/>
+          </div>
+          <div class="column">
+            <img src="./static/images/motivation_b.png" class="figure-img"
+                 alt="(b) How to preserve? Conventional distillation under the current instruction introduces conflicting targets in shared-head VLA policies."/>
+          </div>
         </div>
       </div>
       <h2 class="subtitle has-text-centered">
@@ -162,11 +168,13 @@
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
-      <div class="column is-full-width">
+      <div class="column is-full-width has-wide-figure">
         <h2 class="title is-3">Method Overview</h2>
         <div class="content has-text-centered">
-          <img src="./static/images/framework.png" class="figure-img"
-               alt="Overview of the C2P2 framework."/>
+          <div class="figure-wide">
+            <img src="./static/images/framework.png" class="figure-img"
+                 alt="Overview of the C2P2 framework."/>
+          </div>
           <p class="figure-caption">
             Overview of the <span class="dnerf">C&#178;P&#178;</span> framework. Cross-condition
             policy preservation extends policy supervision beyond task-aligned conditions by pairing
@@ -322,14 +330,16 @@
 
         <!-- Adaptive preservation. -->
         <h2 class="title is-3">Adaptive Preservation Behavior</h2>
-        <div class="content has-text-centered">
-          <img src="./static/images/ana2.png" class="figure-img"
-               alt="Query fractions and mean preservation weights across learning stages on LIBERO-Goal and LIBERO-Long."/>
-          <p class="figure-caption">
-            Adaptive policy preservation across LIBERO-Goal and LIBERO-Long. Stacked bars show the
-            fractions of queries sourced from current observations, replay observations, or assigned
-            zero weight; the curves compare the mean preservation weights with and without RO.
-          </p>
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <img src="./static/images/ana2.png" class="figure-img"
+                 alt="Query fractions and mean preservation weights across learning stages on LIBERO-Goal and LIBERO-Long."/>
+              <p class="figure-caption has-text-centered">
+                Adaptive policy preservation across LIBERO-Goal and LIBERO-Long. Stacked bars show the
+                fractions of queries sourced from current observations, replay observations, or assigned
+                zero weight; the curves compare the mean preservation weights with and without RO.
+              </p>
+          </div>
         </div>
         <!--/ Adaptive preservation. -->
 
@@ -342,14 +352,6 @@
             previously learned tasks while continually acquiring new ones. All clips play at
             2.5&times; speed.
           </p>
-        </div>
-
-
-        <div class="columns is-centered">
-          <div class="column is-10">
-            <img src="./static/images/real_tasks.jpg" class="figure-img" alt=""/>
-            <p class="figure-caption has-text-centered">The five real-world manipulation tasks, learned sequentially on a physical robot arm.</p>
-          </div>
         </div>
 
         <h4 class="title is-5">Real-World Results</h4>
@@ -462,13 +464,6 @@
                    poster="./static/videos/poster_c_t1_lwf.jpg">
               <source src="./static/videos/c_t1_lwf.mp4" type="video/mp4">
             </video>
-          </div>
-        </div>
-
-        <div class="columns is-centered">
-          <div class="column is-10">
-            <img src="./static/images/real_task1.jpg" class="figure-img" alt=""/>
-            <p class="figure-caption has-text-centered">Execution trajectories for the task &ldquo;stack the orange cups&rdquo; using the models obtained after sequentially learning all five tasks.</p>
           </div>
         </div>
 
@@ -648,12 +643,6 @@
                    poster="./static/videos/poster_c_p_t4_lwf.jpg">
               <source src="./static/videos/c_p_t4_lwf.mp4" type="video/mp4">
             </video>
-          </div>
-        </div>
-        <div class="columns is-centered">
-          <div class="column is-8">
-            <img src="./static/images/real_lwf.jpg" class="figure-img" alt=""/>
-            <p class="figure-caption has-text-centered">C&#178;P&#178; and LwF on &ldquo;put the red tomato in the blue bowl&rdquo; and &ldquo;open the top drawer&rdquo;, evaluated immediately after the corresponding training stage.</p>
           </div>
         </div>
 

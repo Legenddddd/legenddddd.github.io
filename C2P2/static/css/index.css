@@ -169,6 +169,25 @@ body {
   margin-top: 0.75rem;
 }
 
+/* Let information-dense figures break out of the 960px text column */
+.figure-wide {
+  width: min(1216px, calc(100vw - 2rem));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* keep the surrounding column at text width: only the figure breaks out */
+.column.has-wide-figure {
+  min-width: 0;
+}
+
+/* the hero container is a flex item whose automatic minimum would otherwise
+   be stretched by the breakout figure on screens narrower than the max-width */
+.hero > .container {
+  width: 100%;
+  min-width: 0;
+}
+
 /* Framework figure placeholder (replaced once the real figure arrives). */
 .placeholder-box {
   border: 2px dashed #c9dcf5;
