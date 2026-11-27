@@ -170,5 +170,5 @@ Conference Reviewer
   
 Journal Reviewer
 
-**TCSVT** · **NN** · **TOMM** · **TAI** · etc.
+**TCSVT** · **PR** · **NN** · **TOMM** · **TAI** · etc.
 
