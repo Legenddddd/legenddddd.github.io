@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="C2P2: Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning.">
+  <meta name="keywords" content="C2P2, Continual Learning, Vision-Language-Action, VLA, Robotics, Embodied AI">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C&#178;P&#178;: Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="./static/js/videos.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="#top">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">C&#178;P&#178;: Compatibility-Conditioned Policy Preservation
+            for Continual Vision-Language-Action Learning</h1>
+
+          <!-- TODO: replace with the real author list and affiliations once the paper is public. -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Anonymous Author<sup>1</sup>,</span>
+            <span class="author-block">Anonymous Author<sup>2</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Anonymous Institution,</span>
+            <span class="author-block"><sup>2</sup>Anonymous Institution</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block publication-venue">CVPR 2027 (Under Review)</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- TODO: add the paper PDF / arXiv / code links when they become available. -->
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (Coming Soon)</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/teaser_coverage.svg" class="figure-img"
+           alt="Experience replay supervises only task-aligned observation-instruction pairs, while C2P2 preserves the previous policy on compatibility-weighted cross-conditions."/>
+      <h2 class="subtitle has-text-centered">
+        Experience replay supervises only <i>task-aligned</i> observation&ndash;instruction pairs
+        (the diagonal). <span class="dnerf">C&#178;P&#178;</span> preserves the previous policy on
+        <i>compatible cross-conditions</i> (off-diagonal), with preservation strength
+        <span class="math-inline">w = S(m, k)</span> estimated from perceptual compatibility.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Vision-language-action (VLA) models acquire manipulation behaviors conditioned on both
+            observations and language instructions. When tasks arrive sequentially, the policy must
+            continually acquire new behaviors while preserving old ones &mdash; a
+            <i>conditional stability&ndash;plasticity dilemma</i>. Experience replay supervises only
+            task-aligned observation&ndash;instruction pairs, leaving most of the joint
+            observation&ndash;instruction space unconstrained, while distilling the previous policy
+            under the current instruction conflicts with new-task expert supervision and severely
+            restricts plasticity.
+          </p>
+          <p>
+            We propose <span class="dnerf">C&#178;P&#178;</span>
+            (Compatibility-Conditioned Policy Preservation), which extends policy preservation
+            beyond task-aligned conditions. C&#178;P&#178; constructs <i>cross-condition queries</i>
+            that pair old instructions with observations selected for their perceptual
+            compatibility, estimated with a frozen vision-language encoder. The previous policy
+            serves as a frozen teacher that generates action-chunk pseudo-targets for these
+            queries, which are weighted by the estimated compatibility and optimized jointly with
+            the standard flow-matching objective.
+          </p>
+          <p>
+            On the LIBERO benchmark, C&#178;P&#178; achieves the best AUC and final success rate
+            among compared methods, exceeding the strongest baseline by 20.7% on LIBERO-Goal and
+            9.1% on LIBERO-Long in final success rate. We further validate C&#178;P&#178; on a
+            real-world five-task continual manipulation stream with a physical robot arm.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method Overview</h2>
+
+        <!-- TODO: replace this placeholder with the main framework figure. -->
+        <div class="placeholder-box">
+          <span class="icon"><i class="far fa-image"></i></span>
+          <p>Framework figure &mdash; to be added</p>
+        </div>
+
+        <!-- When the figure is available, drop in something like:
+        <div class="content has-text-centered">
+          <img src="./static/images/framework.png" class="figure-img"
+               alt="Overall framework of C2P2."/>
+          <p class="figure-caption">Overall framework of C&sup2;P&sup2;.</p>
+        </div>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Main Results on LIBERO</h2>
+      <div class="content has-text-centered">
+        <div class="stat-callout">
+          <span class="dnerf">C&#178;P&#178;</span> achieves the highest AUC and Final SR on both
+          LIBERO-Goal and LIBERO-Long with a 1% replay budget &mdash; exceeding the strongest
+          Stellar variant by <b>20.7%</b> (LIBERO-Goal) and <b>9.1%</b> (LIBERO-Long) in final
+          success rate.
+        </div>
+
+        <div class="table-container">
+          <table class="results-table">
+            <thead>
+              <tr class="group-head">
+                <th></th>
+                <th></th>
+                <th colspan="4" class="group-pill">LIBERO-Goal</th>
+                <th colspan="4" class="group-pill">LIBERO-Long</th>
+              </tr>
+              <tr class="metrics">
+                <th></th>
+                <th style="text-align: left;">Method</th>
+                <th>FWT &uarr;</th>
+                <th>NBT &darr;</th>
+                <th>AUC &uarr;</th>
+                <th>SR &uarr;</th>
+                <th>FWT &uarr;</th>
+                <th>NBT &darr;</th>
+                <th>AUC &uarr;</th>
+                <th>SR &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-start">
+                <td class="row-category" rowspan="3">Pretrained VLA</td>
+                <td class="method-cell">MoDE&dagger;</td>
+                <td>69.7</td><td>23.2</td><td>46.8</td><td>41.6</td>
+                <td>71.1</td><td>46.4</td><td>32.9</td><td>19.9</td>
+              </tr>
+              <tr>
+                <td class="method-cell">UniVLA&dagger;</td>
+                <td>87.5</td><td>65.7</td><td>35.2</td><td>20.5</td>
+                <td>70.3</td><td>31.3</td><td>43.6</td><td>17.1</td>
+              </tr>
+              <tr>
+                <td class="method-cell">&pi;<sub>0</sub>&dagger;</td>
+                <td>74.9</td><td>25.6</td><td>55.6</td><td>41.1</td>
+                <td>60.5</td><td>34.4</td><td>35.6</td><td>24.3</td>
+              </tr>
+              <tr class="group-start">
+                <td class="row-category" rowspan="6">Pretrained CIL</td>
+                <td class="method-cell">ER&dagger;</td>
+                <td>80.3</td><td>21.1</td><td>60.5</td><td>55.3</td>
+                <td>80.3</td><td>48.4</td><td>40.9</td><td>16.1</td>
+              </tr>
+              <tr>
+                <td class="method-cell">SeqLoRA&dagger;</td>
+                <td>80.3</td><td>78.8</td><td>26.2</td><td>9.5</td>
+                <td>62.0</td><td>56.0</td><td>16.6</td><td>6.0</td>
+              </tr>
+              <tr>
+                <td class="method-cell">IsCiL&dagger;</td>
+                <td>66.8</td><td>7.8</td><td>60.9</td><td>48.5</td>
+                <td>65.8</td><td>31.5</td><td>41.4</td><td>17.3</td>
+              </tr>
+              <tr>
+                <td class="method-cell">LOTUS</td>
+                <td>61.0</td><td>30.0</td><td>56.0</td><td>&ndash;</td>
+                <td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td>
+              </tr>
+              <tr>
+                <td class="method-cell">T-Stellar</td>
+                <td>76.6</td><td>19.1</td><td>57.5</td><td>57.0</td>
+                <td>80.3</td><td>38.0</td><td>48.6</td><td>32.2</td>
+              </tr>
+              <tr>
+                <td class="method-cell">TS-Stellar</td>
+                <td>71.8</td><td>25.9</td><td>47.5</td><td>47.7</td>
+                <td><b>84.7</b></td><td>40.8</td><td>51.4</td><td>39.7</td>
+              </tr>
+              <tr class="group-start">
+                <td class="row-category" rowspan="2">Reproduced</td>
+                <td class="method-cell">Continual-VLA</td>
+                <td>85.4</td><td>15.3</td><td>72.6</td><td>66.5</td>
+                <td>64.8</td><td>26.5</td><td>42.7</td><td>33.8</td>
+              </tr>
+              <tr>
+                <td class="method-cell">LwF</td>
+                <td>9.1</td><td><b>-46.9</b></td><td>44.7</td><td>55.0</td>
+                <td>6.6</td><td><b>-17.4</b></td><td>20.0</td><td>21.1</td>
+              </tr>
+              <tr class="ours-row group-start">
+                <td></td>
+                <td class="method-cell">C&#178;P&#178; (Ours)</td>
+                <td><b>87.8</b></td><td>7.4</td><td><b>81.7</b></td><td><b>77.7</b></td>
+                <td>65.0</td><td>13.8</td><td><b>51.5</b></td><td><b>48.8</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="results-note has-text-left">
+          &dagger;: results reported by Stellar VLA. The best result in each column is shown in bold.
+          FWT: forward transfer; NBT: negative backward transfer; AUC: area under the success-rate
+          curve; SR: final success rate.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+
+        <!-- Ablation. -->
+        <h2 class="title is-3">Component Ablation</h2>
+        <div class="content has-text-centered">
+          <div class="table-container">
+            <table class="results-table">
+              <thead>
+                <tr class="group-head">
+                  <th></th>
+                  <th></th>
+                  <th></th>
+                  <th></th>
+                  <th colspan="4" class="group-pill">LIBERO-Goal</th>
+                  <th colspan="4" class="group-pill">LIBERO-Long</th>
+                </tr>
+                <tr class="metrics">
+                  <th style="text-align: left;">Configuration</th>
+                  <th>CP</th>
+                  <th>CW</th>
+                  <th>RO</th>
+                  <th>FWT &uarr;</th>
+                  <th>NBT &darr;</th>
+                  <th>AUC &uarr;</th>
+                  <th>SR &uarr;</th>
+                  <th>FWT &uarr;</th>
+                  <th>NBT &darr;</th>
+                  <th>AUC &uarr;</th>
+                  <th>SR &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-start">
+                  <td class="method-cell">ER baseline</td>
+                  <td></td><td></td><td></td>
+                  <td>85.4</td><td>15.3</td><td>72.6</td><td>66.5</td>
+                  <td>64.8</td><td>26.5</td><td>42.7</td><td>33.8</td>
+                </tr>
+                <tr>
+                  <td class="method-cell">+ CP</td>
+                  <td class="checkmark">&#10003;</td><td></td><td></td>
+                  <td>87.4</td><td>9.4</td><td>79.4</td><td><b>78.0</b></td>
+                  <td>63.0</td><td>24.6</td><td>43.1</td><td>31.8</td>
+                </tr>
+                <tr>
+                  <td class="method-cell">+ CP + CW</td>
+                  <td class="checkmark">&#10003;</td><td class="checkmark">&#10003;</td><td></td>
+                  <td><b>87.8</b></td><td><b>7.4</b></td><td><b>81.7</b></td><td>77.7</td>
+                  <td><b>67.0</b></td><td>22.3</td><td>48.6</td><td>36.8</td>
+                </tr>
+                <tr class="ours-row">
+                  <td class="method-cell">+ CP + CW + RO</td>
+                  <td class="checkmark">&#10003;</td><td class="checkmark">&#10003;</td><td class="checkmark">&#10003;</td>
+                  <td><b>87.8</b></td><td><b>7.4</b></td><td><b>81.7</b></td><td>77.7</td>
+                  <td>65.0</td><td><b>13.8</b></td><td><b>51.5</b></td><td><b>48.8</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="results-note has-text-left">
+            CP: cross-condition policy preservation; CW: compatibility weighting;
+            RO: compatible replay-observation selection. The best results are highlighted in bold.
+          </p>
+        </div>
+        <!--/ Ablation. -->
+
+        <!-- Adaptive preservation. -->
+        <h2 class="title is-3">Adaptive Preservation Behavior</h2>
+        <div class="content has-text-centered">
+          <img src="./static/images/ana2.png" class="figure-img"
+               alt="Query composition and mean preservation weights across learning stages on LIBERO-Goal and LIBERO-Long."/>
+          <p class="figure-caption">
+            Realized cross-condition preservation during training (from training logs). Stacked bars
+            show the proportions of queries constructed from current observations, replay
+            observations, or receiving zero weight due to insufficient compatibility. The curves
+            compare the average preservation weights with and without adaptive observation
+            selection (RO).
+          </p>
+        </div>
+        <!--/ Adaptive preservation. -->
+
+        <!-- Real-world videos. -->
+        <h2 class="title is-3">Real-World Experiments</h2>
+        <div class="content has-text-justified">
+          <p>
+            A five-task continual manipulation stream on a physical robot arm. Under an identical
+            replay budget and training schedule, <span class="dnerf">C&#178;P&#178;</span> retains
+            previously learned tasks while continually acquiring new ones. All clips play at
+            2.5&times; speed.
+          </p>
+        </div>
+
+        <h3 class="title is-4">All Five Tasks After Sequential Learning</h3>
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_s_t0.jpg">
+              <source src="./static/videos/s_t0.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">Task 0 &middot; Put the blue bowl on the yellow plate</p>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_s_t1.jpg">
+              <source src="./static/videos/s_t1.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">Task 1 &middot; Stack the orange cups</p>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_s_t2.jpg">
+              <source src="./static/videos/s_t2.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">Task 2 &middot; Put the red tomato in the blue bowl</p>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_s_t3.jpg">
+              <source src="./static/videos/s_t3.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">Task 3 &middot; Pour the ball from the mug into the bowl</p>
+          </div>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-12">
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_s_t4.jpg">
+              <source src="./static/videos/s_t4.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">Task 4 &middot; Open the top drawer</p>
+          </div>
+        </div>
+
+        <h3 class="title is-4">Method Comparison</h3>
+
+        <h4 class="title is-5">Task 1 &middot; Stack the Orange Cups</h4>
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t1_c2p2.jpg">
+              <source src="./static/videos/c_t1_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">Continual-VLA</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t1_er.jpg">
+              <source src="./static/videos/c_t1_er.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">LwF</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t1_lwf.jpg">
+              <source src="./static/videos/c_t1_lwf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="title is-5">Task 3 &middot; Pour the Ball from the Mug into the Bowl</h4>
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t3_c2p2.jpg">
+              <source src="./static/videos/c_t3_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">Continual-VLA</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t3_er.jpg">
+              <source src="./static/videos/c_t3_er.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">LwF</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t3_lwf.jpg">
+              <source src="./static/videos/c_t3_lwf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="title is-5">Task 4 &middot; Open the Top Drawer</h4>
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t4_c2p2.jpg">
+              <source src="./static/videos/c_t4_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">Continual-VLA</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t4_er.jpg">
+              <source src="./static/videos/c_t4_er.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-4">
+            <div class="video-label">
+              <span class="video-name">LwF</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_t4_lwf.jpg">
+              <source src="./static/videos/c_t4_lwf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h3 class="title is-4">Stability: Revisiting Old Tasks</h3>
+        <div class="content has-text-justified">
+          <p>
+            Evaluated on previously learned tasks after later learning stages: Continual-VLA
+            suffers from catastrophic forgetting.
+          </p>
+        </div>
+
+        <h4 class="title is-5">Task 1 &middot; Stack the Orange Cups</h4>
+        <div class="columns is-multiline">
+          <div class="column is-6">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_f_t1_c2p2.jpg">
+              <source src="./static/videos/c_f_t1_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-6">
+            <div class="video-label">
+              <span class="video-name">Continual-VLA</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_f_t1_er.jpg">
+              <source src="./static/videos/c_f_t1_er.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="title is-5">Task 3 &middot; Pour the Ball from the Mug into the Bowl</h4>
+        <div class="columns is-multiline">
+          <div class="column is-6">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_f_t3_c2p2.jpg">
+              <source src="./static/videos/c_f_t3_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-6">
+            <div class="video-label">
+              <span class="video-name">Continual-VLA</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_f_t3_er.jpg">
+              <source src="./static/videos/c_f_t3_er.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h3 class="title is-4">Plasticity: Acquiring New Tasks</h3>
+        <div class="content has-text-justified">
+          <p>
+            Evaluated on newly introduced tasks: LwF severely restricts model plasticity.
+          </p>
+        </div>
+
+        <h4 class="title is-5">Task 2 &middot; Put the Red Tomato in the Blue Bowl</h4>
+        <div class="columns is-multiline">
+          <div class="column is-6">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_p_t2_c2p2.jpg">
+              <source src="./static/videos/c_p_t2_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-6">
+            <div class="video-label">
+              <span class="video-name">LwF</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_p_t2_lwf.jpg">
+              <source src="./static/videos/c_p_t2_lwf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="title is-5">Task 4 &middot; Open the Top Drawer</h4>
+        <div class="columns is-multiline">
+          <div class="column is-6">
+            <div class="video-label ours">
+              <span class="video-name">C&#178;P&#178; (Ours)</span>
+              <span class="tag is-success">Success</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_p_t4_c2p2.jpg">
+              <source src="./static/videos/c_p_t4_c2p2.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column is-6">
+            <div class="video-label">
+              <span class="video-name">LwF</span>
+              <span class="tag is-danger">Failed</span>
+            </div>
+            <video class="video-card" autoplay muted loop playsinline preload="metadata"
+                   poster="./static/videos/poster_c_p_t4_lwf.jpg">
+              <source src="./static/videos/c_p_t4_lwf.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <!--/ Real-world videos. -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <!-- TODO: update the author list and entry key once the paper is public. -->
+    <pre><code>@inproceedings{c2p2,
+  author    = {Anonymous},
+  title     = {Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2027},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="#">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/Haowen-Xiao/c2p2" class="external-link">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            The page template is adapted from
+            <a href="https://nerfies.github.io">Nerfies</a> &mdash; we are grateful to the authors
+            for openly sharing their
+            <a href="https://github.com/nerfies/nerfies.github.io">source code</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
