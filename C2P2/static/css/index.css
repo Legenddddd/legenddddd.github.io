@@ -171,9 +171,65 @@ body {
 
 /* Let information-dense figures break out of the 960px text column */
 .figure-wide {
-  width: min(1216px, calc(100vw - 2rem));
+  --figure-wide: 1216px;
+  width: min(var(--figure-wide), calc(100vw - 2rem));
   margin-left: 50%;
   transform: translateX(-50%);
+}
+
+.figure-wide.teaser-figure {
+  --figure-wide: 1040px;
+}
+
+/* equal-height panels: figure centred in its slot, captions share one baseline */
+.teaser-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.teaser-panel-img {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* per-panel captions under the teaser figures */
+.teaser-caption {
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.teaser-tag {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+}
+
+.teaser-tag i {
+  font-size: 0.9em;
+  margin-right: 0.45rem;
+}
+
+.teaser-tag.is-a {
+  color: #34589f;
+  background: #e6eefb;
+}
+
+.teaser-tag.is-b {
+  color: #b95c15;
+  background: #fcecdd;
+}
+
+.teaser-caption p {
+  margin: 0.55rem auto 0;
+  max-width: 30rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #555;
 }
 
 /* keep the surrounding column at text width: only the figure breaks out */

@@ -107,24 +107,32 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <div class="figure-wide">
-        <div class="columns is-vcentered is-variable is-4">
-          <div class="column">
-            <img src="./static/images/motivation_a.png" class="figure-img"
-                 alt="(a) Where to preserve? Experience replay restricts policy preservation to task-aligned observation-instruction conditions, leaving cross-conditions unexploited."/>
+      <div class="figure-wide teaser-figure">
+        <div class="columns is-variable is-4">
+          <div class="column teaser-panel">
+            <div class="teaser-panel-img">
+              <img src="./static/images/motivation_a.png" class="figure-img"
+                   alt="(a) Where to preserve? Experience replay restricts policy preservation to task-aligned observation-instruction conditions, leaving cross-conditions unexploited."/>
+            </div>
+            <div class="teaser-caption">
+              <span class="teaser-tag is-a"><i class="fas fa-bullseye"></i>(a) Where to preserve?</span>
+              <p>Experience replay preserves the policy only on task-aligned
+                observation&ndash;instruction pairs, leaving cross-conditions unexploited.</p>
+            </div>
           </div>
-          <div class="column">
-            <img src="./static/images/motivation_b.png" class="figure-img"
-                 alt="(b) How to preserve? Conventional distillation under the current instruction introduces conflicting targets in shared-head VLA policies."/>
+          <div class="column teaser-panel">
+            <div class="teaser-panel-img">
+              <img src="./static/images/motivation_b.png" class="figure-img"
+                   alt="(b) How to preserve? Conventional distillation under the current instruction introduces conflicting targets in shared-head VLA policies."/>
+            </div>
+            <div class="teaser-caption">
+              <span class="teaser-tag is-b"><i class="fas fa-exclamation-triangle"></i>(b) How to preserve?</span>
+              <p>Distilling the previous policy under the current instruction creates conflicting
+                targets for the shared VLA action head.</p>
+            </div>
           </div>
         </div>
       </div>
-      <h2 class="subtitle has-text-centered">
-        <b>(a) Where to preserve?</b> Experience replay constrains the policy only on task-aligned
-        observation&ndash;instruction pairs, leaving cross-conditions unexploited.
-        <b>(b) How to preserve?</b> Distilling the previous policy under the current instruction
-        introduces conflicting targets in shared-head VLA policies.
-      </h2>
     </div>
   </div>
 </section>
