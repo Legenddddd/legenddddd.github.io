@@ -209,11 +209,6 @@ body {
   border-radius: 999px;
 }
 
-.teaser-tag i {
-  font-size: 0.9em;
-  margin-right: 0.45rem;
-}
-
 .teaser-tag.is-a {
   color: #34589f;
   background: #e6eefb;
@@ -337,14 +332,6 @@ body {
   font-size: 0.85rem;
   color: #777;
   margin-top: -0.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.stat-callout {
-  background: #f5f9ff;
-  border: 1px solid #c9dcf5;
-  border-radius: 10px;
-  padding: 0.9rem 1.2rem;
   margin-bottom: 1.5rem;
 }
 

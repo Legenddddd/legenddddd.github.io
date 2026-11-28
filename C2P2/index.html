@@ -22,24 +22,6 @@
 </head>
 <body>
 
-<nav class="navbar" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-  <div class="navbar-menu">
-    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="#top">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
-      </a>
-    </div>
-  </div>
-</nav>
 <section class="hero" id="top">
   <div class="hero-body">
     <div class="container is-max-desktop">
@@ -166,7 +148,7 @@
                    alt="(a) Where to preserve? Experience replay restricts policy preservation to task-aligned observation-instruction conditions, leaving cross-conditions unexploited."/>
             </div>
             <div class="teaser-caption">
-              <span class="teaser-tag is-a"><i class="fas fa-bullseye"></i>(a) Where to preserve?</span>
+              <span class="teaser-tag is-a">(a) Where to preserve?</span>
               <p>Experience replay preserves the policy only on task-aligned
                 observation&ndash;instruction pairs, leaving cross-conditions unexploited.</p>
             </div>
@@ -177,7 +159,7 @@
                    alt="(b) How to preserve? Conventional distillation under the current instruction introduces conflicting targets in shared-head VLA policies."/>
             </div>
             <div class="teaser-caption">
-              <span class="teaser-tag is-b"><i class="fas fa-exclamation-triangle"></i>(b) How to preserve?</span>
+              <span class="teaser-tag is-b">(b) How to preserve?</span>
               <p>Distilling the previous policy under the current instruction creates conflicting
                 targets for the shared VLA action head.</p>
             </div>
@@ -252,11 +234,6 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Main Results on LIBERO</h2>
       <div class="has-text-centered">
-        <div class="stat-callout">
-          <span class="dnerf">C&#178;P&#178;</span> achieves the highest AUC and Final SR on all three
-          benchmarks, exceeding the best Stellar VLA variant in Final SR by <b>20.7</b>, <b>9.1</b>,
-          and <b>25.9</b> points on LIBERO-Goal, LIBERO-Long, and LIBERO-30<sup>*</sup>, respectively.
-        </div>
 
         <div class="table-container">
           <table class="results-table">
@@ -328,7 +305,7 @@
           </table>
         </div>
         <p class="results-note has-text-left">
-          Best results in bold. <sup>*</sup>LIBERO-30<sup>*</sup> consists of the first 30 tasks from
+          Best results in bold. LIBERO-30 consists of the first 30 tasks from
           LIBERO-90. FWT: forward transfer; NBT: negative backward transfer; AUC: area under the
           success-rate curve; Final SR: final success rate.
         </p>
@@ -386,21 +363,6 @@
           </p>
         </div>
         <!--/ Ablation. -->
-
-        <!-- Adaptive preservation. -->
-        <h2 class="title is-3">Adaptive Preservation Behavior</h2>
-        <div class="columns is-centered">
-          <div class="column is-8">
-            <img src="./static/images/ana2.png" class="figure-img"
-                 alt="Query fractions and mean preservation weights across learning stages on LIBERO-Goal and LIBERO-Long."/>
-              <p class="figure-caption has-text-centered">
-                Adaptive policy preservation across LIBERO-Goal and LIBERO-Long. Stacked bars show the
-                fractions of queries sourced from current observations, replay observations, or assigned
-                zero weight; the curves compare the mean preservation weights with and without RO.
-              </p>
-          </div>
-        </div>
-        <!--/ Adaptive preservation. -->
 
         <!-- Real-world videos. -->
         <h2 class="title is-3">Real-World Experiments</h2>
@@ -668,6 +630,28 @@
 
         <!--/ Real-world videos. -->
 
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+            <h2 class="title is-3">Adaptive Policy Preservation</h2>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <img src="./static/images/ana2.png" class="figure-img"
+             alt="Query fractions and mean preservation weights across learning stages on LIBERO-Goal and LIBERO-Long."/>
+          <p class="figure-caption has-text-centered">
+            Adaptive policy preservation across LIBERO-Goal and LIBERO-Long. Stacked bars show the
+            fractions of queries sourced from current observations, replay observations, or assigned
+            zero weight; the curves compare the mean preservation weights with and without RO.
+          </p>
+      </div>
+    </div>
+    
       </div>
     </div>
   </div>
