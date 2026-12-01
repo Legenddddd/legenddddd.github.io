@@ -31,82 +31,107 @@ My research interest includes Incremental Learning, Few-Shot Learning, and Fine-
 - *2024.05*: &nbsp;🎉🎉 One paper is accepted by **TIP**.
 
 # 📝 Publications 
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/C2P2.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning](https://arxiv.org/abs/2611.38725)
+
+**Li-Jun Zhao**, Haowen Xiao, Haoqian Wang, Bairan Zhang, Shizhe Zhang, Zhen-Duo Chen, Xin-Shun Xu, Wanhua Li.
+
+*arXiv preprint arXiv:2611.38725, 2026.*
+
+[Paper](https://arxiv.org/abs/2611.38725) · [Project Page](https://legenddddd.github.io/C2P2/)
+</div>
+</div>
+
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TPAMI</div><img src='images/PAMI.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Shared Latent Characteristic Anchored Hash Codes Generation for Efficient Fine-grained Image Retrieval]()
+[Shared Latent Characteristic Anchored Hash Codes Generation for Efficient Fine-grained Image Retrieval](https://doi.org/10.1109/TPAMI.2026.3723930)
 
 Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xin Luo, Xin-Shun Xu.
 
 *Transactions on Pattern Analysis and Machine Intelligence (**TPAMI**), 2026. (\* Equal contribution)*
+
+[Paper](https://doi.org/10.1109/TPAMI.2026.3723930) · [Code](https://github.com/Legenddddd/CAH)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TMLR</div><img src='images/flow.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Hierarchical Filtering and Refinement Classification for Few-Shot Class-Incremental Learning]()
+[Hierarchical Filtering and Refinement Classification for Few-Shot Class-Incremental Learning](https://openreview.net/forum?id=7MXra1JSh8)
 
 **Li-Jun Zhao**, Zhen-Duo Chen, Xin Luo, Xin-Shun Xu.
 
 *Transactions on Machine Learning Research (**TMLR**), 2026. (J2C Certification)*
+
+[Paper](https://openreview.net/forum?id=7MXra1JSh8) · [Code](https://github.com/Legenddddd/HFRC)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2026</div><img src='images/SCEG.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[From Few-way to Many-way: Rethinking Few-shot Fine-grained Image Classification]()
+[From Few-way to Many-way: Rethinking Few-shot Fine-grained Image Classification](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_From_Few-way_to_Many-way_Rethinking_Few-shot_Fine-grained_Image_Classification_CVPR_2026_paper.html)
 
 **Li-Jun Zhao**, Zhen-Duo Chen, Xin Luo, Xin-Shun Xu.
 
 *IEEE/CVF Conference on Computer Vision and Pattern Recognition (**CVPR**), 2026.*
+
+[Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_From_Few-way_to_Many-way_Rethinking_Few-shot_Fine-grained_Image_Classification_CVPR_2026_paper.html) · [Code](https://github.com/Legenddddd/SCEG)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">SSI</div><img src='images/EXP2.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Progressively exploring and exploiting inference data to break fine-grained classification barriers]()
+[Progressively exploring and exploiting inference data to break fine-grained classification barriers](https://doi.org/10.1360/SSI-2025-0502)
 
 **Li-Jun Zhao**, Si-Yuan Zhang, Zhen-Duo Chen, Xin Luo, Xin-Shun Xu.
 
 *SCIENTIA SINICA Informationis (**SSI**) (In Chinese), 2026.*
+
+[Paper](https://doi.org/10.1360/SSI-2025-0502) · [Code](https://github.com/Legenddddd/EXP2)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">NeurIPS 2025</div><img src='images/1.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Evolving and Regularizing Meta-Environment Learner for Fine-Grained Few-Shot Class-Incremental Learning]()
+[Evolving and Regularizing Meta-Environment Learner for Fine-Grained Few-Shot Class-Incremental Learning](https://openreview.net/forum?id=AU2eaY2QEu)
 
 **Li-Jun Zhao**, Zhen-Duo Chen, Yongxin Wang, Xin Luo, Xin-Shun Xu.
 
 *Advances in Neural Information Processing Systems (**NeurIPS**), 2025.*
+
+[Paper](https://openreview.net/forum?id=AU2eaY2QEu) · [Code](https://github.com/Legenddddd/MEL)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2025</div><img src='images/D2A.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Attraction Diminishing and Distributing for Few-Shot Class-Incremental Learning](https://openaccess.thecvf.com/content/CVPR2025/papers/Zhao_Attraction_Diminishing_and_Distributing_for_Few-Shot_Class-Incremental_Learning_CVPR_2025_paper.pdf)
+[Attraction Diminishing and Distributing for Few-Shot Class-Incremental Learning](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_Attraction_Diminishing_and_Distributing_for_Few-Shot_Class-Incremental_Learning_CVPR_2025_paper.html)
 
 **Li-Jun Zhao**, Zhen-Duo Chen, Yongxin Wang, Xin Luo, Xin-Shun Xu.
 
 *IEEE/CVF Conference on Computer Vision and Pattern Recognition (**CVPR**), 2025.*
 
+[Paper](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_Attraction_Diminishing_and_Distributing_for_Few-Shot_Class-Incremental_Learning_CVPR_2025_paper.html)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TIP</div><img src='images/TIP.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Angular Isotonic Loss Guided Multi-Layer Integration for Few-shot Fine-grained Image Classification](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10557533)
+[Angular Isotonic Loss Guided Multi-Layer Integration for Few-shot Fine-grained Image Classification](https://doi.org/10.1109/TIP.2024.3411474)
 
 **Li-Jun Zhao**, Zhen-Duo Chen, Zhen-Xiang Ma, Xin Luo, Xin-Shun Xu.
 
-*IEEE Transactions on Image Processing (**TIP**), 2024.* 
+*IEEE Transactions on Image Processing (**TIP**), 2024.*
 
+[Paper](https://doi.org/10.1109/TIP.2024.3411474) · [Code](https://github.com/Legenddddd/AIS-MLI)
 </div>
 </div>
 
