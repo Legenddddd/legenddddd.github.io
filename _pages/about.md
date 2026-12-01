@@ -40,7 +40,7 @@ My research interest includes Incremental Learning, Few-Shot Learning, and Fine-
 
 *arXiv preprint arXiv:2611.38725, 2026.*
 
-[Paper](https://arxiv.org/abs/2611.38725) · [Project Page](https://legenddddd.github.io/C2P2/)
+[Project Page](https://legenddddd.github.io/C2P2/)
 </div>
 </div>
 
@@ -53,7 +53,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *Transactions on Pattern Analysis and Machine Intelligence (**TPAMI**), 2026. (\* Equal contribution)*
 
-[Paper](https://doi.org/10.1109/TPAMI.2026.3723930) · [Code](https://github.com/Legenddddd/CAH)
+[Code](https://github.com/Legenddddd/CAH)
 </div>
 </div>
 
@@ -66,7 +66,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *Transactions on Machine Learning Research (**TMLR**), 2026. (J2C Certification)*
 
-[Paper](https://openreview.net/forum?id=7MXra1JSh8) · [Code](https://github.com/Legenddddd/HFRC)
+[Code](https://github.com/Legenddddd/HFRC)
 </div>
 </div>
 
@@ -79,7 +79,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *IEEE/CVF Conference on Computer Vision and Pattern Recognition (**CVPR**), 2026.*
 
-[Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_From_Few-way_to_Many-way_Rethinking_Few-shot_Fine-grained_Image_Classification_CVPR_2026_paper.html) · [Code](https://github.com/Legenddddd/SCEG)
+[Code](https://github.com/Legenddddd/SCEG)
 </div>
 </div>
 
@@ -92,7 +92,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *SCIENTIA SINICA Informationis (**SSI**) (In Chinese), 2026.*
 
-[Paper](https://doi.org/10.1360/SSI-2025-0502) · [Code](https://github.com/Legenddddd/EXP2)
+[Code](https://github.com/Legenddddd/EXP2)
 </div>
 </div>
 
@@ -105,7 +105,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *Advances in Neural Information Processing Systems (**NeurIPS**), 2025.*
 
-[Paper](https://openreview.net/forum?id=AU2eaY2QEu) · [Code](https://github.com/Legenddddd/MEL)
+[Code](https://github.com/Legenddddd/MEL)
 </div>
 </div>
 
@@ -117,8 +117,6 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 **Li-Jun Zhao**, Zhen-Duo Chen, Yongxin Wang, Xin Luo, Xin-Shun Xu.
 
 *IEEE/CVF Conference on Computer Vision and Pattern Recognition (**CVPR**), 2025.*
-
-[Paper](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_Attraction_Diminishing_and_Distributing_for_Few-Shot_Class-Incremental_Learning_CVPR_2025_paper.html)
 </div>
 </div>
 
@@ -131,7 +129,7 @@ Zhen-Duo Chen\*, **Li-Jun Zhao\***, Yongxin Wang, Yu-Wei Zhan, Xiao-Qian Liu, Xi
 
 *IEEE Transactions on Image Processing (**TIP**), 2024.*
 
-[Paper](https://doi.org/10.1109/TIP.2024.3411474) · [Code](https://github.com/Legenddddd/AIS-MLI)
+[Code](https://github.com/Legenddddd/AIS-MLI)
 </div>
 </div>
 
